@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f7f9fb;
+  --foreground: #17212b;
+  --surface: #ffffff;
+  --surface-muted: #eef4f0;
+  --border: #d8e5dc;
+  --brand: #04aa6d;
+  --brand-dark: #047857;
+  --brand-soft: #ddf4e8;
+  --sidebar: #e7f3ee;
+  --code-bg: #0f1720;
+}
+
+.dark {
+  --background: #0b1411;
+  --foreground: #eff8f4;
+  --surface: #101b17;
+  --surface-muted: #14241e;
+  --border: #234036;
+  --brand: #17d98a;
+  --brand-dark: #0ca067;
+  --brand-soft: rgba(23, 217, 138, 0.12);
+  --sidebar: #0f1b17;
+  --code-bg: #07110d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+div::-webkit-scrollbar,
+aside::-webkit-scrollbar,
+main::-webkit-scrollbar,
+section::-webkit-scrollbar,
+article::-webkit-scrollbar,
+nav::-webkit-scrollbar,
+ul::-webkit-scrollbar,
+ol::-webkit-scrollbar,
+pre::-webkit-scrollbar,
+textarea::-webkit-scrollbar,
+iframe::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at top left, rgba(4, 170, 109, 0.12), transparent 30%),
+    linear-gradient(180deg, var(--background), color-mix(in srgb, var(--background) 92%, white));
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.app-shell {
+  min-height: 100vh;
+  background-color: transparent;
+}
+
+.surface {
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.surface-muted {
+  background: var(--surface-muted);
+}
+
+.thin-scrollbar::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--brand) 45%, transparent);
+  border-radius: 999px;
+}
+
+.admin-richtext:empty::before {
+  content: attr(data-placeholder);
+  color: #94a3b8;
+}
+
+.admin-richtext h2 {
+  margin: 0.5rem 0 0.75rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.admin-richtext h3 {
+  margin: 0.5rem 0 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.admin-richtext p {
+  margin: 0 0 0.9rem;
+}
+
+.admin-richtext ul,
+.admin-richtext ol {
+  margin: 0 0 1rem 1.5rem;
+}
+
+.admin-richtext blockquote {
+  margin: 1rem 0;
+  border-left: 4px solid var(--brand);
+  padding-left: 1rem;
+  color: #475569;
+  font-style: italic;
+}
+
+.dark .admin-richtext blockquote {
+  color: #cbd5e1;
+}
+
+.admin-richtext a {
+  color: var(--brand);
+  text-decoration: underline;
+}
+
+.admin-richtext img {
+  margin: 1rem 0;
+  max-width: 100%;
+  border-radius: 1rem;
+}
+
+.authoring-richtext:empty::before {
+  content: attr(data-placeholder);
+  color: #94a3b8;
+}
+
+.authoring-richtext h1,
+.authoring-richtext h2,
+.authoring-richtext h3 {
+  margin: 0 0 1rem;
+  color: #0f172a;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.authoring-richtext h1 {
+  font-size: 2.35rem;
+}
+
+.authoring-richtext h2 {
+  font-size: 1.85rem;
+}
+
+.authoring-richtext h3 {
+  font-size: 1.45rem;
+}
+
+.authoring-richtext p {
+  margin: 0 0 1.25rem;
+}
+
+.authoring-richtext ul,
+.authoring-richtext ol {
+  margin: 0 0 1.25rem 1.75rem;
+}
+
+.authoring-richtext blockquote {
+  margin: 1.5rem 0;
+  border-left: 5px solid #6366f1;
+  padding-left: 1.1rem;
+  color: #475569;
+  font-style: italic;
+}
+
+.authoring-richtext a {
+  color: #4f46e5;
+  text-decoration: underline;
+}
+
+.authoring-richtext img {
+  margin: 1.5rem 0;
+  max-width: 100%;
+  border-radius: 1rem;
+}

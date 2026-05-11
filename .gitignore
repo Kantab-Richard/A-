@@ -1,0 +1,23 @@
+# Dependencies
+frontend/node_modules/
+Backend/node_modules/
+
+# Build output
+frontend/.next/
+Backend/dist/
+
+# Local environment files
+frontend/.env
+frontend/.env.local
+Backend/.env
+
+# Logs
+*.log
+frontend/*.log
+Backend/*.log
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,202 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  admin
+  editor
+  student
+  user
+}
+
+enum UserStatus {
+  active
+  suspended
+}
+
+enum ContentStatus {
+  draft
+  published
+  archived
+}
+
+enum Subject {
+  Mathematics
+  Science
+  English
+  Business
+  Technology
+  General
+}
+
+enum Level {
+  BECE
+  WAEC
+  NOVDEC
+  TERTIARY
+}
+
+enum ResourceType {
+  pdf
+  slide
+}
+
+enum NewsCategory {
+  WAEC
+  BECE
+  NOVDEC
+  TERTIARY
+  TECH
+  CAMPUS
+}
+
+enum AppVisibility {
+  active
+  hidden
+  disabled
+}
+
+enum BookmarkItemType {
+  tutorial
+  resource
+  news
+}
+
+model User {
+  id        String     @id @default(cuid())
+  name      String
+  email     String     @unique
+  password  String
+  role      UserRole   @default(student)
+  status    UserStatus @default(active)
+  image     String?
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+}
+
+model Tutorial {
+  id          String        @id @default(cuid())
+  title       String
+  slug        String        @unique
+  category    String
+  subject     Subject       @default(General)
+  status      ContentStatus @default(draft)
+  description String
+  level       String
+  duration    String
+  content     Json          @default("[]")
+  topics      Json          @default("[]")
+  resourceIds String[]
+  references  String[]
+  tags        String[]
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+}
+
+model Resource {
+  id          String        @id @default(cuid())
+  title       String
+  description String
+  type        ResourceType
+  fileUrl     String
+  thumbnail   String?
+  category    String
+  subject     Subject       @default(General)
+  level       Level?
+  status      ContentStatus @default(draft)
+  year        Int?
+  tags        String[]
+  tutorialId  String?
+  createdBy   String
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+}
+
+model Quiz {
+  id          String        @id @default(cuid())
+  tutorialId  String
+  level       Level?
+  subject     Subject       @default(General)
+  status      ContentStatus @default(draft)
+  question    String
+  options     String[]
+  answer      String
+  explanation String
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+}
+
+model News {
+  id        String        @id @default(cuid())
+  title     String
+  slug      String        @unique
+  content   String
+  excerpt   String
+  category  NewsCategory
+  subject   Subject       @default(General)
+  level     Level?
+  status    ContentStatus @default(draft)
+  image     String
+  author    String
+  published Boolean       @default(false)
+  views     Int           @default(0)
+  tags      String[]
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+}
+
+model Exam {
+  id              String        @id @default(cuid())
+  title           String
+  slug            String        @unique
+  subject         Subject       @default(General)
+  level           Level
+  category        String        @default("exam")
+  status          ContentStatus @default(draft)
+  tags            String[]
+  year            Int
+  durationMinutes Int
+  description     String
+  questions       Json          @default("[]")
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+}
+
+model Bookmark {
+  id        String           @id @default(cuid())
+  userId    String
+  itemId    String
+  itemType  BookmarkItemType
+  title     String
+  href      String
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+}
+
+model AppModule {
+  id          String        @id @default(cuid())
+  name        String
+  key         String        @unique
+  description String
+  visibility  AppVisibility @default(active)
+  category    String
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+}
+
+model Course {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  href        String
+  description String?
+  sortOrder   Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
